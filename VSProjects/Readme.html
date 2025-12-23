@@ -1,0 +1,131 @@
+<h2 id="last-chaos-client">Last Chaos Client</h2>
+<p>Last Chaos 64-bit client based on the 2015/2018 code base and<br>patched to build on the latest versions of Visual Studio with modern Windows 10 SDK. </p>
+<p>You can view the original server source code here:<br><a href="https://github.com/openlastchaos/lastchaos-source-client">openlastchaos -&gt; lastchaos-source-client</a></p>
+<h3 id="whats-new">Whats New</h3>
+<ul>
+<li><p>The old (2000) proprietary library ijl15 from Intel has been removed from dependencies.<br>She was only responsible for creating screenshots of the screen in jpeg format. Now<br>screenshots are created in TGA format. </p>
+</li>
+<li><p>Xtrap and Kalydo have been disabled, their libraries have been removed from the client&#39;s<br>build because these are proprietary technologies that interfere with the development<br>of the game client. </p>
+</li>
+<li><p>Removed all garbage libraries not involved in the client build.  </p>
+</li>
+<li><p>Now all the libraries needed for the client are building from the source code<br>(except for boost libraries).  </p>
+</li>
+<li><p>Library boost has been upgraded to version 1.78 (1.82.0 tested too)<br>You can download the boost library here:<br><a href="https://sourceforge.net/projects/boost/files/boost-binaries/1.78.0/">https://sourceforge.net/projects/boost/files/boost-binaries/1.78.0/</a>  </p>
+</li>
+<li><p>Game logging has been restored. This improves the debugging of the client<br>and allowed us to immediately find a number of errors.  </p>
+</li>
+<li><p>After restoring the log, errors were found in the Entities.In CharacterBase.es,<br>EnemyBase.es, PetBase.es, SlaveBase.es the destructor is deleted, since it is not<br>needed here in the first place. Secondly, he broke the pre-caching  of resources.<br>It was visible in the game log. There were also some client resource errors visible<br>in the log. Temporarily disabled these messages in Entities itemObjects.es and ModelHolder3.es.    </p>
+</li>
+<li><p>The client has been updated to new versions of Visual Studio.<br>You can choose from your choice of versions 2013, 2017, 2019, 2022. (With native Win10 SDK)  </p>
+</li>
+<li><p>All absolute paths have been removed from client projects.<br>Good practice: Do not use absolute paths in projects. Use macros to set paths.<br><a href="https://learn.microsoft.com/EN-uS/cpp/build/reference/common-macros-for-build-commands-and-properties?view=msvc-170">https://learn.microsoft.com/EN-uS/cpp/build/reference/common-macros-for-build-commands-and-properties?view=msvc-170</a></p>
+</li>
+<li><p>The client has been updated from DirectX 8 to DirectX 9.<br>The version with DirectX 8 is also left for convenient comparison in<br>meld(recommended) or winmerge.  </p>
+</li>
+</ul>
+<h3 id="support-64-bit">Support 64-bit</h3>
+<ul>
+<li><p>Updated from SeriousSamClassic:   </p>
+<p>Engine/Base<br>Engine/Lights<br>Engine/Math<br>Engine/Templates  </p>
+<p>and some more.</p>
+</li>
+<li><p>Texture objects are expanded to 64 bits.<br>This was necessary for the 64 bit version to work.  </p>
+</li>
+<li><p>Flag D3DXSHADER_SKIPVALIDATION has been added to the shader compilation function.<br>(D3DXAssembleShader). Without this flag, only pixel shaders were compiled.<br>Compiling vertex shaders caused an error.  </p>
+</li>
+<li><p>All assembly code has been translated into C/C++<br>In files:  </p>
+<p>Engine.cpp<br>Models/RenderModel_View.cpp<br>Network/CNetwork.cpp<br>Network/NetworkMessage.cpp<br>Network/CPacket.cpp<br>Terrain/TRGenerate.cpp<br>Rendering/RendMisc.cpp<br>LocalDefine.h<br>Sound/SoundMixer.cpp<br>Ska/RMRender.cpp<br>Base/Timer.cpp<br>Base/CTString.cpp<br>Base/Profiling.cpp<br>Base/ErrorReporting.cpp<br>Base/Assert.h<br>Base/MemoryTracking.cpp // not used<br>Base/StackDump.cpp // not used<br>Base/Memory.h<br>Math/Functions.h<br>Math/Clipping.inl<br>Math/Matrix12.h<br>Light/LayerMixer.cpp<br>Graphics/Gfx_Direct3D.cpp<br>Graphics/TextureEffects.cpp<br>Graphics/Color.cpp<br>Graphics/OpenGL.h<br>Graphics/Shader.cpp<br>Graphics/Color.h<br>Graphics/Gfx_Direct3D_Colors.cpp<br>Graphics/Vertex.h<br>Graphics/Graphics.cpp<br>Graphics/Fog.cpp<br>Graphics/DrawPort_RenderScene.cpp<br>Gfx_OpenGL_Textures.cpp<br>Gfx_Direct3D_Textures.cpp    </p>
+</li>
+<li><p>To work with a 64-bit client, a 64-bit server has compiled. (Windows/Linux)</p>
+</li>
+<li><p>A universal 64-bit Linux server for a 32/64-bit client has been created.<br>The server source code and server libraries have been patched  to support the<br>latest versions of GCC and Clang. The server can be compiled on the latest<br>versions of any Linux. Tested on Debian 12.5 amd64 and Gentoo amd64 [portage, January 2024].<br>Since there is Clang support, you can compile the server under FreeBSD/OpenBSD/NetBSD/macOS.   </p>
+</li>
+<li><p>Fixed many pointers cut to 32-bit<br>(without correction, segfault occurs)  </p>
+</li>
+</ul>
+<h3 id="additional">Additional</h3>
+<ul>
+<li><p>OpenGL render is unlocked.<br>Some textures rendering are not corrected.<br>Need to add some code:  </p>
+<pre><code>   Engine/Terrain/TRRender<span class="hljs-selector-class">.cpp</span>   
+   Engine/Graphics/Shader<span class="hljs-selector-class">.cpp</span>  
+   Engine/Graphics/TextureRender<span class="hljs-selector-class">.cpp</span>   
+   and <span class="hljs-keyword">in</span> some other places.  
+</code></pre></li>
+<li><p>The CWebPage library has been added to the project.  </p>
+</li>
+<li><p>The PersistentSymbolTool utility has been added to the project.  </p>
+</li>
+<li><p>Some fixes bugs.  </p>
+</li>
+</ul>
+<h2 id="last-chaos-server">Last Chaos Server</h2>
+<p>Last Chaos Server based on the 2015/2018 code base and<br>patched to build and run on the latest versions of Linux.</p>
+<p>This source code does not require manual compilation of libraries<br>and uses native libraries of modern distributions. You just need to<br>install the dependeces libraries and headers in your distribution.</p>
+<p>Compilation and run of the server were tested on Debian 12.5 amd64<br>and Gentoo (Protage 2024) distributions using the GCC-12 and Clang-16<br>compilers.</p>
+<p>You can view the original server source code here:<br><a href="https://github.com/openlastchaos/lastchaos-source-server">openlastchaos -&gt; lastchaos-source-server</a></p>
+<h3 id="prerequisites-">Prerequisites:</h3>
+<ul>
+<li>apr</li>
+<li>apr-util</li>
+<li>log4cxx</li>
+<li>sqlite3</li>
+<li>curl</li>
+<li>jsoncpp</li>
+<li>botan-2</li>
+<li>boost</li>
+<li>mysql or mariadb</li>
+<li>subversion</li>
+</ul>
+<p>To install these packages in Debian/Ubuntu use the script <strong>install-deps.sh</strong><br>Additionally, the script will install the i386 environment necessary<br>to run CashServer.In Gentoo, simply use the emerge command to install<br>these packages.</p>
+<h3 id="compile-source">Compile Source</h3>
+<p>To compile, go to the <strong>LCS2015/Server.Sources</strong> or <strong>LCS2018/Server.Sources</strong> directory,<br>open a terminal and enter:</p>
+<pre><code><span class="hljs-built_in">make</span> usa &amp;&amp; <span class="hljs-built_in">make</span> clean
+</code></pre><p>Once compilation is complete, go to the <strong>LCS2015(LCS2018)</strong> directory,<br>open a terminal and type:</p>
+<pre><code>./install-<span class="hljs-keyword">server</span>.sh
+</code></pre><p>After installing the server, you need to set your <strong>IP</strong> for the server and <strong>password</strong><br>for the MySQL databases. To do this, open a terminal and enter:</p>
+<pre><code>./<span class="hljs-built_in">set-ip.sh</span> <span class="hljs-string">YOUR-IP
+</span>./<span class="hljs-built_in">set-pass.sh</span> <span class="hljs-string">YOUR-PASSWORD</span>
+</code></pre><p>Next, you need to create and set the date base. (archive directory)<br>For a server based on codebase 2015, run in the terminal:</p>
+<pre><code>mysql -u root -p
+
+mysql​&gt; CREATE DATABASE ep4_data;
+mysql​&gt; CREATE DATABASE ep4_db;
+mysql​&gt; CREATE DATABASE ep4_db_auth;
+mysql​&gt; CREATE DATABASE ep4_post;
+mysql​&gt; quit;
+
+mysql -u root -p ep4_data &lt; ep4_data.sql
+mysql -u root -p ep4_db &lt; ep4_db.sql
+mysql -u root -p ep4_db_auth &lt; ep4_db_auth.sql
+mysql -u root -p ep4_post &lt; ep4_post.sql
+</code></pre><p>For a server based on codebase 2015, run in the terminal:</p>
+<pre><code>mysql -u root -p
+
+mysql​&gt; CREATE DATABASE <span class="hljs-number">2018</span>_nov_data;
+mysql​&gt; CREATE DATABASE <span class="hljs-number">2018</span>_nov_db;
+mysql​&gt; CREATE DATABASE <span class="hljs-number">2018</span>_nov_db_auth;
+mysql​&gt; CREATE DATABASE <span class="hljs-number">2018</span>_nov_post;
+mysql​&gt; quit;
+
+mysql -u root -p <span class="hljs-number">2018</span>_nov_data &lt; <span class="hljs-number">2018</span>_nov_data.sql
+mysql -u root -p <span class="hljs-number">2018</span>_nov_db &lt; <span class="hljs-number">2018</span>_nov_db.sql
+mysql -u root -p <span class="hljs-number">2018</span>_nov_db_auth &lt; <span class="hljs-number">2018</span>_nov_db_auth.sql
+mysql -u root -p <span class="hljs-number">2018</span>_nov_post &lt; <span class="hljs-number">2018</span>_nov_post.sql
+</code></pre><p>At this stage, the installation of the server and databases is complete.</p>
+<h3 id="run-server">Run Server</h3>
+<p>To start the server, go to the LCS2015(LCS2018) directory and run<br>one of three commands in the terminal:</p>
+<pre><code>./<span class="hljs-built_in">run</span>-server.sh <span class="hljs-literal">null</span>
+</code></pre><p>For run server without windows.</p>
+<pre><code>./<span class="hljs-keyword">run</span><span class="bash">-server.sh xterm</span>
+</code></pre><p>For run server with xterm windows.</p>
+<pre><code>./<span class="hljs-keyword">run</span><span class="bash">-server.sh mate</span>
+</code></pre><p>For run server without windows.</p>
+<h3 id="install-to-system">Install to System</h3>
+<p>After you have installed and configured the server locally, run  the<br><strong>install-to-system.sh</strong> script with administrator rights to install<br>the server on the system.</p>
+<p>The server will be installed in the /opt/LCS2015(2018) directory and<br>started using systemd at system startup.</p>
+<h3 id="server-log-files-log4j-">Server Log files (log4j)</h3>
+<p>By default, rolling is set to 1 hour. To change for 1 day<br>or your value, edit the <strong>log.xml</strong> files.</p>
+<h3 id="the-work-was-done-by">The work was done by</h3>
+<p><a href="https://github.com/tx00100xt">tx00100xt</a><br><a href="https://github.com/tx00100xt">https://github.com/tx00100xt</a><br>Alexander Pavlov.</p>
+

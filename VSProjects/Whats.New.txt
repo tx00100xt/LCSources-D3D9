@@ -1,0 +1,88 @@
+1).  The old (2000) proprietary library ijl15 from Intel has been removed from dependencies.
+     She was only responsible for creating screenshots of the screen in jpeg format. 
+     Now screenshots are created in TGA format.
+
+2).  Xtrap and Kalydo have been disabled, their libraries have been removed from the client's build 
+     because these are proprietary technologies that interfere with the development of the game client.
+
+3).  Removed all garbage libraries not involved in the client build.
+
+4).  Now all the libraries needed for the client are building from the source code 
+     (except for boost libraries).
+
+5).  Library boost has been upgraded to version 1.78
+     You can download the boost library here: 
+     https://sourceforge.net/projects/boost/files/boost-binaries/1.78.0/
+
+6).  Game logging has been restored. This improves the debugging of the client
+     and allowed us to immediately find a number of errors.
+
+7).  After restoring the log, errors were found in the Entities.
+     In CharacterBase.es, EnemyBase.es, PetBase.es, SlaveBase.es the destructor is deleted,
+     since it is not needed here in the first place. Secondly, he broke the pre-caching of resources. 
+     It was visible in the game log. There were also some client resource errors visible in the log. 
+     Temporarily disabled these messages in Entities itemObjects.es and ModelHolder3.es.
+
+8).  The client has been updated to new versions of Visual Studio. 
+     You can choose from your choice of versions 2013, 2017, 2019, 2022.
+
+9).  All absolute paths have been removed from client projects. 
+     Good practice: Do not use absolute paths in projects. Use macros to set paths.
+     https://learn.microsoft.com/EN-uS/cpp/build/reference/common-macros-for-build-commands-and-properties?view=msvc-170
+
+10). The client has been updated from DirectX 8 to DirectX 9. 
+     The version with DirectX 8 is also left for convenient comparison in meld(recommended) or winmerge.
+
+=================================================== 64 bit ===========================================================
+
+11). Updated from SeriousSamClassic:
+
+     Engine/Base
+     Engine/Lights
+     Engine/Math
+     Engine/Templates
+
+     and some more.
+
+12). Texture objects are expanded to 64 bits.
+     This was necessary for the 64 bit version to work.
+
+13). Flag D3DXSHADER_SKIPVALIDATION has been added to the shader compilation function. (D3DXAssembleShader)
+     Without this flag, only pixel shaders were compiled.
+     Compiling vertex shaders caused an error.
+
+14). All assembly code has been translated into C/C++
+
+15). To work with a 64-bit client, a 64-bit server has compiled. (Windows)
+
+16). A universal 64-bit Linux server for a 32/64-bit client has been created.
+     The server source code and server libraries have been patched
+     to support the latest versions of GCC and Clang.
+     The server can be compiled on the latest versions of any Linux.
+     Tested on Debian 12.5 amd64 and Gentoo amd64 [portage, January 2024].
+     Since there is Clang support, you can compile the server
+     under FreeBSD/OpenBSD/NetBSD/macOS.
+
+17). Fixed many pointers cut to 32-bit
+     (without correction, segfault occurs)
+
+================================================= Additional =========================================================
+
+18). OpenGL render is unlocked.
+     Some textures are not rendered.
+     Need to add some code (Engine/Terrain/TRRender.cpp
+         Engine/Graphics/Shader.cpp
+         Engine/Graphics/TextureRender.cpp and in some other places).
+
+19). The CWebPage library has been added to the project.
+
+20). The PersistentSymbolTool utility has been added to the project. 
+
+21). Some fixes bugs.
+
+
+tx00100xt.
+Alexander Pavlov.
+
+https://github.com/tx00100xt
+

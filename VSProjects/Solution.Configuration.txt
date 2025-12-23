@@ -1,0 +1,3 @@
+Choose: LCRelease and start build solution.
+
+The best choice is to use Visual Studio 2019 for the client.
